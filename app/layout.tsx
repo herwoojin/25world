@@ -34,6 +34,8 @@ export const viewport: Viewport = {
 
 // 저장된 테마를 페인트 전에 복원 (기본 dark)
 const THEME_INIT = `(function(){try{var t=localStorage.getItem('25world:theme')||'dark';var c=document.documentElement.classList;c.remove('dark','paper');if(t==='dark'||t==='paper')c.add(t);}catch(e){}})();`;
+// 고른 화면 구성(PC·모바일 따로)을 페인트 전에 표시 — 폴더 모드면 기존 히어로를 미리 숨긴다 (lib/layout-mode.ts)
+const LAYOUT_INIT = `(function(){try{var d=window.matchMedia("(max-width: 767px)").matches?"mobile":"desktop";if(localStorage.getItem("25world:layout:"+d)==="folder")document.documentElement.setAttribute("data-layout","folder");}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -42,6 +44,7 @@ export default function RootLayout({
     <html lang="ko" className="dark" suppressHydrationWarning>
       <body className="min-h-screen antialiased">
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
+        <script dangerouslySetInnerHTML={{ __html: LAYOUT_INIT }} />
         <StarField />
         <DayWave />
         <ErrorBoundary>

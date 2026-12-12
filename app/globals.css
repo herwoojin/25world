@@ -284,3 +284,12 @@
   .agent-working, .agent-beam, .agent-pop { animation: none; }
   .agent-beam { background: #a78bfa; }
 }
+
+/* 화면 구성 "프로스티드 폴더" — 하이드레이션 전에 기존 히어로가 번쩍 보이지 않게 (app/layout.tsx LAYOUT_INIT) */
+html[data-layout="folder"] .hero-classic {
+  display: none;
+}
+/* E-ink 테마에서는 폴더 무대도 흑백으로 */
+.paper .ffl-root {
+  filter: grayscale(1);
+}

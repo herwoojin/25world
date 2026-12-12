@@ -4,18 +4,24 @@ import dynamic from "next/dynamic";
 import IconMarquee from "@/components/icon-marquee";
 import { SpotlightReveal } from "@/components/ui/image-reveal";
 import { useSiteGate } from "@/lib/membership";
+import FolderHero from "@/components/folder-hero";
+import { useLayoutMode } from "@/lib/layout-mode";
 
 // 주인장 전용 — 일반 방문자는 코드도 받지 않도록 지연 로딩
 const ResearchPanel = dynamic(() => import("@/components/research-panel"), { ssr: false });
 
 export default function WorldHero() {
   const { sites, locked, paidOnly } = useSiteGate();
+  // 화면 구성 선택(헤더 버튼) — 이 기기에서 "프로스티드 폴더"를 골랐으면 폴더 히어로로 바꾼다
+  const { mode, ready } = useLayoutMode();
   // ERD §4.3: 짝/홀 인덱스 자동 분할 — 사이트 추가 시 두 줄에 균등 분배
   const row1 = sites.filter((_, i) => i % 2 === 0);
   const row2 = sites.filter((_, i) => i % 2 === 1);
 
+  if (ready && mode === "folder") return <FolderHero siteCount={sites.length} />;
+
   return (
-    <section className="relative overflow-hidden py-24 sm:py-32">
+    <section className="hero-classic relative overflow-hidden py-24 sm:py-32">
       {/* 도트 그리드 배경 (24px) — 다크에서는 별하늘이 대신함 */}
       <div
         aria-hidden="true"

@@ -1,5 +1,6 @@
 import ThemeSwitcher from "@/components/theme-switcher";
 import HeaderNav from "@/components/header-nav";
+import LayoutSwitcher from "@/components/layout-switcher";
 
 export default function SiteHeader() {
   return (
@@ -9,7 +10,10 @@ export default function SiteHeader() {
           🌏 25WORLD
         </a>
         <HeaderNav />
-        <ThemeSwitcher />
+        <div className="flex shrink-0 items-center gap-2">
+          <LayoutSwitcher />
+          <ThemeSwitcher />
+        </div>
       </div>
     </header>
   );
